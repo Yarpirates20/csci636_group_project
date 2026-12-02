@@ -45,6 +45,17 @@ def walk_forward_select(builder, grid, X, y):
             best = (params, float(np.mean(aucs)))
     return best
 
+#Naive persistence baseline: predict that the next observation has the same
+#direction as the most recently observed target.
+def persistence_predict(history_y, eval_y):
+    # Combine prior known labels with evaluation labels, then shift by one row.
+    # This allows each evaluation prediction to use only the previous observation.
+    known_y = pd.concat([history_y, eval_y]).sort_index()
+    predictions = known_y.shift(1).reindex(eval_y.index)
+    if predictions.isna().any():
+        raise ValueError("Persistence baseline is missing a previous target value.")
+    return predictions.astype(float)
+
 #Writes mean |SHAP| per feature to CSV (no plotting)
 def save_shap_importance(rf, X, name):
     #Tries to compute SHAP values for the Random Forest model and save the mean absolute SHAP values per feature to a CSV
@@ -101,9 +112,14 @@ for kind in ["baseline", "enhanced"]:
 
     #Evaluation-set predictions
     #Predict probabilities for each model on the eval set
+    #Persistence uses the previous known target as the prediction for today.
+    prior_y = ytv if FINAL else ytr
+    persistence_p = persistence_predict(prior_y, evaly)
     P = {"LogReg": pd.Series(lr.predict_proba(evalX)[:, 1], index=evalX.index),
          "RandForest": pd.Series(rf.predict_proba(evalX)[:, 1], index=evalX.index),
-         "LSTM": lstm.predict_proba(evalX, history=hist)}
+         "LSTM": lstm.predict_proba(evalX, history=hist),
+         "Persistence": persistence_p}
+    print("Persistence baseline AUC", round(roc_auc_score(evaly.loc[persistence_p.index], persistence_p), 3))
     #Weighted ensemble: weights proportional to AUC above 0.5, else equal weights
     w = np.array([max(a - 0.5, 0) for a in (lr_auc, rf_auc, lstm_auc)])
     w = w / w.sum() if w.sum() > 0 else np.ones(3) / 3
