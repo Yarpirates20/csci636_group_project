@@ -77,6 +77,7 @@ def save_shap_importance(rf, X, name):
 
 #Initialize lists and dictionaries to store results
 rows, curves, probs_out = [], {}, {}
+persistence_p = persistence_y = persistence_bh = None #filled once in the first dataset iteration
 #Iterate over each dataset (baseline, enhanced) to train and evaluate models
 for kind in ["baseline", "enhanced"]:
     print(f"\n----- {kind} Dataset -----")
@@ -110,6 +111,14 @@ for kind in ["baseline", "enhanced"]:
     lstm_auc = roc_auc_score(lstm_es[1].loc[pv.index], pv) #compute AUC on the eval set
     print("LSTM early-stop-set AUC", round(lstm_auc, 3))
 
+    #Naive persistence baseline: it only depends on the target labels, not on the
+    #features, so it is computed ONCE (on the first dataset) and reused, like Buy&Hold.
+    if persistence_p is None:
+        prior_y = ytv if FINAL else ytr
+        persistence_p = persistence_predict(prior_y, evaly)
+        persistence_y = evaly
+        print("Persistence baseline AUC", round(roc_auc_score(evaly.loc[persistence_p.index], persistence_p), 3))
+
     #Evaluation-set predictions
     #Predict probabilities for each model on the eval set
     #Persistence uses the previous known target as the prediction for today.
@@ -129,6 +138,8 @@ for kind in ["baseline", "enhanced"]:
 
     #Buy&Hold next-day returns for comparison
     bh = next_ret.reindex(evalX.index).dropna()
+    if persistence_bh is None:
+        persistence_bh = bh
     #Save the predicted probabilities for each model on the eval set to a DataFrame and store it in probs_out
     probs_out[kind] = pd.DataFrame(P)
     #Compute performance metrics for each model and store the results in rows and curves
@@ -145,6 +156,15 @@ for kind in ["baseline", "enhanced"]:
     curves[(kind, "BuyHold")] = bh
     save_shap_importance(rf, evalX, f"{kind}_{TAG}")
 
+#Persistence baseline: evaluated once, reported as a standalone row (like Buy&Hold)
+pers_y = persistence_y.loc[persistence_p.index]
+pers_pred = (persistence_p > THRESHOLD).astype(int)
+pers_strat = backtest(persistence_p, next_ret)
+rows.append({"dataset": "-", "model": "Persistence",
+             "acc": accuracy_score(pers_y, pers_pred), "f1": f1_score(pers_y, pers_pred),
+             "auc": roc_auc_score(pers_y, persistence_p), **perf(pers_strat, persistence_bh)})
+probs_out["-"] = pd.DataFrame({"Persistence": persistence_p})
+
 #Final results: save CSVs, print summary
 rows.append({"dataset": "-", "model": "BuyHold", **perf(curves[("baseline", "BuyHold")])})
 res = pd.DataFrame(rows).round(3) # dataframe of results for all models and datasets
@@ -154,6 +174,7 @@ print("\nUp-day share in evaluation set:", round(float(evaly.mean()), 3))
 
 #Save daily returns and probabilities to CSVs for further analysis/vis
 daily = pd.DataFrame({f"{k[0]}_{k[1]}": v for k, v in curves.items() if k[1] != "BuyHold"})
+daily["Persistence"] = pers_strat # Add the single Persistence strategy returns
 daily["BuyHold"] = curves[("baseline", "BuyHold")] # Add Buy&Hold returns to the daily returns DataFrame
 daily.to_csv(REPORTS / f"daily_returns_{TAG}.csv")
 #Save predicted probabilities for each model
