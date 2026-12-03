@@ -1,0 +1,2 @@
+days,total_return,ending_value_usd,max_drawdown,days_ahead_bh,fraction_days_ahead_bh,months_beating_bh,months,sharpe,best_month,best_month_return,best_period_start,best_period_end,best_period_return,accuracy,f1,auc
+322,-0.31623496229662185,683.7650377033782,-0.4368208899959791,35,0.10869565217391304,3,11,-0.9975514915509945,2026-08,0.24954585843886035,2026-06-30,2026-09-21,0.4775339613620262,0.5031055900621118,0.6296296296296297,0.487000193162063

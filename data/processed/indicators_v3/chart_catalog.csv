@@ -1,0 +1,31 @@
+feature,source,chart_url,series_or_formula
+active_address_count,Glassnode,https://studio.glassnode.com/charts/addresses.ActiveCount?a=BTC,addresses.ActiveCount
+new_address_count,Glassnode,https://studio.glassnode.com/charts/addresses.NewNonZeroCount?a=BTC,addresses.NewNonZeroCount
+mining_difficulty,Glassnode,https://studio.glassnode.com/charts/mining.DifficultyLatest?a=BTC,mining.DifficultyLatest
+mean_block_size,Glassnode,https://studio.glassnode.com/charts/blockchain.BlockSizeMean?a=BTC,blockchain.BlockSizeMean
+mean_block_interval,Glassnode,https://studio.glassnode.com/charts/blockchain.BlockIntervalMean?a=BTC,blockchain.BlockIntervalMean
+mean_transaction_fee,Glassnode,https://studio.glassnode.com/charts/fees.VolumeMean?a=BTC,fees.VolumeMean
+mean_transaction_size,Glassnode,https://studio.glassnode.com/charts/transactions.SizeMean?a=BTC,transactions.SizeMean
+total_transfer_volume,Glassnode,https://studio.glassnode.com/charts/transactions.TransfersVolumeSum?a=BTC,transactions.TransfersVolumeSum
+transaction_rate,Glassnode,https://studio.glassnode.com/charts/transactions.Rate?a=BTC,transactions.Rate
+utxos_created,Glassnode,https://studio.glassnode.com/charts/blockchain.UtxoCreatedCount?a=BTC,blockchain.UtxoCreatedCount
+sth_sopr,Checkonchain,https://charts.checkonchain.com/btconchain/realised/sthsopr_indicator/sthsopr_indicator_light.html,STH-SOPR > 1 + STH-SOPR < 1 - 1
+sth_realised_pl_log_ratio,Checkonchain,https://charts.checkonchain.com/btconchain/realised/realisedpnl_ratio_sth/realisedpnl_ratio_sth_light.html,Realised Profit/Loss Ratio (+ve) + Realised Profit/Loss Ratio (-ve)
+sth_mvrv_momentum,Checkonchain,https://charts.checkonchain.com/btconchain/unrealised/mvrv_momentum_sth/mvrv_momentum_sth_light.html,Positive Momentum + Negative Momentum
+sth_bollinger_oscillator,Checkonchain,https://charts.checkonchain.com/btconchain/unrealised/sthmvrv_bollingerbands/sthmvrv_bollingerbands_light.html,Oscillator
+sth_cost_basis_usd,Checkonchain,https://charts.checkonchain.com/btconchain/unrealised/sthcostbasis_delta/sthcostbasis_delta_light.html,STH Cost Basis
+sell_side_risk_ratio,Checkonchain,https://charts.checkonchain.com/btconchain/realised/sellsideriskratio_all/sellsideriskratio_all_light.html,ALL Sell-side Risk Ratio
+btc_capital_rotation,Checkonchain,https://charts.checkonchain.com/btconchain/capitalrotation/capitalrotation_netposchange/capitalrotation_netposchange_light.html,Bitcoin
+futures_oi_change_7d,Checkonchain,https://charts.checkonchain.com/btconchain/derivatives/derivatives_futures_oi_byexchange_0/derivatives_futures_oi_byexchange_0_light.html,Aggregate Total (7-calendar-day fractional change)
+sth_mvrv_zscore,Checkonchain,https://charts.checkonchain.com/btconchain/unrealised/mvrv_sth_zscore/mvrv_sth_zscore_light.html,STH-MVRV Z-Score
+futures_funding_rate,Checkonchain,https://charts.checkonchain.com/btconchain/derivatives/derivatives_futures_fundingrate/derivatives_futures_fundingrate_light.html,Funding Rate (+ve) + Funding Rate (-ve)
+puell_multiple,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/puell-multiple/,Puell Multiple
+pi_cycle_ratio,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/pi-cycle-top-indicator/,Price 111DMA / Price 350DMAx2
+price_to_200_week_ma,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/200-week-moving-average-heatmap/,BTC Price / 200 Week Moving Average
+reserve_risk,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/reserve-risk/,Reserve Risk
+coin_days_destroyed,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/coin-days-destroyed-cdd/,CDD (raw data)
+miner_fee_share,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/bitcoin-miner-revenue-fees-vs-rewards/,Miner Fees %
+fear_greed_score,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/bitcoin-fear-and-greed-index/,Fear & Greed Score
+network_hash_rate,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/bitcoin-hashrate-chart/,Hash Rate Daily Values
+circulating_supply,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/bitcoin-circulating-supply/,Circulating Supply
+price_to_two_year_ma,Look Into Bitcoin,https://www.lookintobitcoin.com/charts/bitcoin-investor-tool/,BTC Price / 2 Year Moving Average
