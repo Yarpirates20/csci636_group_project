@@ -1,0 +1,12 @@
+feature,overlapping_days,changed_values,missing_only_in_chaindl,added_by_chaindl,max_absolute_difference
+sth_mvrv,3245,0,0,0,0.0
+sth_sopr,3245,0,0,0,0.0
+sth_realised_pl_log_ratio,3245,0,0,0,0.0
+sth_mvrv_momentum,3245,0,0,0,0.0
+sth_bollinger_oscillator,3245,0,0,0,0.0
+sth_cost_basis_usd,3245,0,0,0,0.0
+sell_side_risk_ratio,3245,0,0,0,0.0
+btc_capital_rotation,3245,0,0,0,0.0
+futures_oi_change_7d,2435,0,0,0,0.0
+sth_mvrv_zscore,3245,0,0,0,0.0
+futures_funding_rate,2424,0,0,0,0.0

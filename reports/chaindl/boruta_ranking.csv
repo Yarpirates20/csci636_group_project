@@ -1,0 +1,12 @@
+feature,boruta_status,boruta_rank,mean_permutation_auc_decrease,selected
+sth_mvrv_momentum,rejected,9,0.00389876546297821,True
+btc_capital_rotation,rejected,5,0.0025904772141988807,True
+sth_mvrv_zscore,rejected,11,0.0007781877841937091,True
+sth_realised_pl_log_ratio,rejected,3,0.0006471336515151873,True
+sth_mvrv,rejected,7,0.000571377561579357,True
+sth_sopr,rejected,6,-0.0002443881687468473,False
+futures_funding_rate,rejected,2,-0.0010166662739357867,False
+sth_bollinger_oscillator,rejected,11,-0.0017803779048568551,False
+sell_side_risk_ratio,rejected,8,-0.002767223634145201,False
+futures_oi_change_7d,rejected,10,-0.0032090146416851955,False
+sth_cost_basis_usd,rejected,3,-0.0067425043073002814,False
